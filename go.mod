@@ -10,7 +10,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.11
 	github.com/aws/aws-sdk-go-v2/service/sts v1.53.2
 	github.com/mark3labs/mcp-go v1.6.0
-	github.com/tailscale/hujson v0.0.0-20260727124030-b80ff77dac4f
+	github.com/tailscale/hujson v0.0.0-20261128205455-cb690bbf4833
 	go.uber.org/zap v1.28.0
 	golang.org/x/oauth2 v0.37.0
 	golang.org/x/sys v0.50.0
