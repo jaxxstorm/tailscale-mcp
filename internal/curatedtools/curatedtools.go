@@ -1,6 +1,7 @@
 package curatedtools
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -424,7 +425,21 @@ func runTailscaleCLI(ctx context.Context, args []string, parseJSON bool) (any, e
 	ctx, cancel := context.WithTimeout(ctx, localCLITimeout)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, "tailscale", args...)
-	data, err := cmd.CombinedOutput()
+	var data []byte
+	var err error
+	if parseJSON {
+		var stderr bytes.Buffer
+		cmd.Stderr = &stderr
+		data, err = cmd.Output()
+		if err != nil && stderr.Len() > 0 {
+			if len(data) > 0 && !bytes.HasSuffix(stderr.Bytes(), []byte{'\n'}) && data[0] != '\n' {
+				stderr.WriteByte('\n')
+			}
+			data = append(stderr.Bytes(), data...)
+		}
+	} else {
+		data, err = cmd.CombinedOutput()
+	}
 	if len(data) > 1<<20 {
 		data = data[:1<<20]
 	}
